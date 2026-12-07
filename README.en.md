@@ -258,6 +258,7 @@ The official plugins are in [`plugins/`](plugins/) and are built into Anya: the 
 | Plugin               | Provides                    | What it does                                                                                                                                     |
 | -------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `spoken-punctuation` | context, transform (inline) | Say “逗号”, “句号”, “问号”, “换行”, “新段落” and the like to get the mark; the words also go to the engine as hotwords, so it mishears them less |
+| `filler-words`       | transform (inline)          | Drops spoken fillers like “嗯”, “呃”, “饿”, “um” at pauses and trailing particles like “啊”, “呀” before pasting, leaving normal phrases intact  |
 | `app-hotwords`       | context (inline)            | Adds the hotwords you list for the app in front: your project's names in the editor, commands in the terminal                                    |
 | `daily-notes`        | action (Bun)                | Appends every dictation, with its time and app, to a Markdown note per day (`<folder>/2026-10-31.md`)                                            |
 

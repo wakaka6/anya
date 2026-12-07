@@ -26,6 +26,23 @@ pub const PLUGINS: &[Bundled] = &[
         ],
     },
     Bundled {
+        provides: &[Provide::Transform],
+        files: &[
+            (
+                "package.json",
+                include_bytes!("../../../plugins/filler-words/package.json"),
+            ),
+            (
+                "inline.js",
+                include_bytes!("../../../plugins/filler-words/inline.js"),
+            ),
+            (
+                "icon.svg",
+                include_bytes!("../../../plugins/filler-words/icon.svg"),
+            ),
+        ],
+    },
+    Bundled {
         provides: &[Provide::Context],
         files: &[
             (
@@ -184,5 +201,36 @@ mod tests {
                 );
             }
         }
+    }
+
+    // `filler-words` runs inside QuickJS (not only Bun), drops boundary
+    // fillers and trailing particles, and leaves normal phrases alone.
+    #[tokio::test]
+    async fn filler_words_runs_in_quickjs() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../plugins/filler-words");
+        let budgets = anya_config::Config::default()
+            .plugins
+            .budgets("filler-words", Default::default());
+        let plugin = InlinePlugin::load("filler-words", &root.join("inline.js"), &budgets)
+            .await
+            .expect("filler-words loads in QuickJS");
+        let hook = plugin.transform().expect("transform hook");
+        let call = anya_core::hooks::Call {
+            session: None,
+            source: anya_protocol::Source::Dictation,
+            app: None,
+            settings: Default::default(),
+        };
+        let budget = std::time::Duration::from_millis(200);
+        let cleaned = hook
+            .transform("饿，明天三点开会，呃，记得带周报啊。", &call, budget)
+            .await
+            .expect("transform");
+        assert_eq!(cleaned, "明天三点开会，记得带周报。");
+        let kept = hook
+            .transform("哦，我好饿啊。", &call, budget)
+            .await
+            .expect("transform");
+        assert_eq!(kept, "我好饿。");
     }
 }

@@ -149,7 +149,7 @@ bun $ANYA/scripts/validate-plugin.mjs unpacked filler-words/filler-words-1.0.0.t
 index = "file:///绝对路径/index.json"
 ```
 
-**安装、启用：**
+**安装、启用：**（注意：`filler-words` 现在已是官方内置插件，Anya 会优先安装内置版本；如果要试用自己改过的本地包，把 `anya.id` 换成别的名字，例如 `my-filler-words`。）
 
 ```console
 $ anya plugin install filler-words
@@ -263,5 +263,5 @@ test("each dictation adds a line with its length", async () => {
 
 ## 更多例子
 
-- [`plugins/`](../plugins/)：官方插件和它们的测试。`spoken-punctuation` 同时有 context 和 transform，`app-hotwords` 用前台应用和设置，`daily-notes` 是一个写文件的 host action。
+- [`plugins/`](../plugins/)：官方插件和它们的测试。`spoken-punctuation` 同时有 context 和 transform，`filler-words` 是可配置词表的 inline transform，`app-hotwords` 用前台应用和设置，`daily-notes` 是一个写文件的 host action。
 - [`sdk/plugin/examples/`](../sdk/plugin/examples/)：`inline`、`hooks`（host 的 transform 和 action）、`echo-engine`（流式引擎）。

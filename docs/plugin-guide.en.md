@@ -149,7 +149,7 @@ The script checks the package, loads the entry to see what it exports, and write
 index = "file:///absolute/path/index.json"
 ```
 
-**Install and enable:**
+**Install and enable:** (Note: `filler-words` now also ships as an official built-in plugin, which Anya installs before checking the index; to try your own local copy, pick another `anya.id` such as `my-filler-words`.)
 
 ```console
 $ anya plugin install filler-words
@@ -263,5 +263,5 @@ A published version never changes; to fix one, publish a new version.
 
 ## More examples
 
-- [`plugins/`](../plugins/): the official plugins and their tests. `spoken-punctuation` has a context and a transform, `app-hotwords` uses the app in front and a setting, `daily-notes` is a host action that writes files.
+- [`plugins/`](../plugins/): the official plugins and their tests. `spoken-punctuation` has a context and a transform, `filler-words` is an inline transform with customizable word lists, `app-hotwords` uses the app in front and a setting, `daily-notes` is a host action that writes files.
 - [`sdk/plugin/examples/`](../sdk/plugin/examples/): `inline`, `hooks` (a host transform and action) and `echo-engine` (a streaming engine).

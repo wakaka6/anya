@@ -1,0 +1,42 @@
+{
+  "name": "filler-words",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Drops spoken filler words and trailing modal particles without cutting normal words.",
+  "type": "module",
+  "main": "inline.js",
+  "files": ["inline.js", "icon.svg"],
+  "anya": {
+    "id": "filler-words",
+    "name": { "en": "Filler words", "zh-CN": "去掉语气词" },
+    "description": {
+      "en": "Drops spoken fillers like 嗯, 呃, 饿, um and trailing particles like 啊 at clause boundaries before pasting",
+      "zh-CN": "粘贴前去掉停顿处的“嗯”“呃”“饿”和句尾的“啊”“呀”等口语词，不误伤句中正常词"
+    },
+    "icon": "./icon.svg",
+    "inline": "./inline.js",
+    "compat": ">=0.0.0",
+    "protocol": 1,
+    "permissions": [],
+    "fields": [
+      {
+        "key": "words",
+        "label": { "en": "Filler words", "zh-CN": "停顿语气词" },
+        "help": {
+          "en": "Separated by commas; dropped when standalone or next to a pause, never inside a phrase. Empty uses defaults (嗯, 呃, 饿, 额, 啊, 哦, 唉, 哎, 那个, 就是说, um, uh, er, erm); use - to turn off",
+          "zh-CN": "用逗号分隔，只在独立出现或带停顿标点/空格时去掉，不误伤正常词；留空用默认（嗯、呃、饿、额、啊、哦、唉、哎、那个、就是说、um、uh、er、erm），填 - 关闭"
+        },
+        "kind": "text"
+      },
+      {
+        "key": "particles",
+        "label": { "en": "Trailing particles", "zh-CN": "句尾语气助词" },
+        "help": {
+          "en": "Separated by commas; dropped right before punctuation or the end of a line. Empty uses defaults (啊, 呀, 哦, 啦); use - to turn off",
+          "zh-CN": "用逗号分隔，只在标点前或句尾去掉；留空用默认（啊、呀、哦、啦），填 - 关闭"
+        },
+        "kind": "text"
+      }
+    ]
+  }
+}

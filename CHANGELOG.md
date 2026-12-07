@@ -4,6 +4,8 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- New official plugin `filler-words` (inline transform): drops spoken hesitation fillers (such as “嗯”, “呃”, “饿”, “额”, “那个”, “就是说”, “um”, “uh”) at clause boundaries and trailing modal particles (“啊”, “呀”, “哦”, “啦”) before pasting without cutting words inside normal phrases, with customizable word lists in settings.
+
 ## 0.1.1 — 2026-11-13
 
 - On macOS, `brew services start anya` runs Anya in the background and starts it at login; Quit in the tray ends it until the next login, and a crash starts it again. On Linux, the README shows the XDG autostart entry instead.
